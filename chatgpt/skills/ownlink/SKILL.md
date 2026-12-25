@@ -17,8 +17,9 @@ server.
    folders with their full paths.
 3. Pass those exact paths to `create_link` (or a folder to `create_upload_link`).
 
-If the person names a file that is not in a shared folder, say that it has to be inside a
-folder they shared in the Ownlink app on that computer.
+The folder or file the person names is often inside a shared folder: when step 1 does not show
+it, look inside each shared folder with `list_folder` before saying it is not shared. If it is
+not there either, say that it has to be inside a folder they shared in the Ownlink app on that computer.
 
 ## Making a link
 
