@@ -1,0 +1,11 @@
+{
+  "name": "ownlink",
+  "version": "1.0.0",
+  "description": "Share files from your Mac or PC with Ownlink links and manage them by asking Gemini.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "ownlink": {
+      "httpUrl": "https://ownlink.f-robo.com/mcp"
+    }
+  }
+}

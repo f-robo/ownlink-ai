@@ -1,0 +1,90 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ownlink",
+  "version": "1.0.0",
+  "description": "Share files and folders from your own Mac or PC with Ownlink links, and check, pause, change or delete those links, from ChatGPT.",
+  "author": { "name": "F-ROBO Co., Ltd.", "email": "gigasu@gmail.com", "url": "https://f-robo.com" },
+  "homepage": "https://ownlink.f-robo.com/ai/",
+  "repository": "https://github.com/f-robo/ownlink-ai",
+  "license": "MIT",
+  "keywords": ["file sharing", "links", "share files", "send files", "receive files", "download links"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ownlink",
+        "shortDescription": "Share files from your computer",
+        "longDescription": "Ownlink shares files and folders straight from your own Mac or PC with a link: whoever opens the link downloads from your computer, with no upload first.\n\nWith Ownlink in ChatGPT you can ask to share a file or folder from the folders you allowed in the Ownlink app, with an expiry, a download limit, a password or a note; make a link through which others can send files into one of your folders; see which links are open, expiring or used up; pause, resume, change or delete a link; and see who opened or downloaded.\n\nYou approve the connection on an Ownlink page and can disconnect it any time. ChatGPT sees only names, sizes and paths inside the folders you allowed, and the details of your links; file contents never go to ChatGPT.\n\nNeeds an Ownlink account. Looking in folders, making links to files and reading download history need the Lite plan and the computer on with the Ownlink app running; on Free you can see and manage your existing links.",
+        "developerName": "F-ROBO Co., Ltd.",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://ownlink.f-robo.com/ai/",
+        "supportURL": "https://ownlink.f-robo.com/ai/#help",
+        "privacyPolicyURL": "https://ownlink.f-robo.com/privacy",
+        "termsOfServiceURL": "https://ownlink.f-robo.com/terms",
+        "defaultPrompt": [
+          "Which of my Ownlink links are still active?",
+          "Share a file from my computer with a link that expires in 7 days",
+          "Make a link so someone can send me files"
+        ],
+        "brandColor": "#4F46E5",
+        "composerIcon": "./assets/composer-icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Reads the account's plan and computers.",
+              "prompt": "What Ownlink plan am I on, and is my computer on?",
+              "tools_triggered": "account_status",
+              "expected_behavior": "Says the plan is Lite and lists the computer \"Ownlink Demo\" as on."
+            },
+            {
+              "description": "Browses a shared folder to find files.",
+              "prompt": "What files are in the Documents folder on my Ownlink computer?",
+              "tools_triggered": "list_shared_folders, list_folder",
+              "expected_behavior": "Lists Budget.csv, Meeting notes 2026-12-18.txt and Project plan.md with their sizes."
+            },
+            {
+              "description": "Makes a download link with an expiry and a recipient.",
+              "prompt": "Share Budget.csv from my Documents folder with Dana with a link that expires in 7 days.",
+              "tools_triggered": "list_shared_folders, list_folder, create_link",
+              "expected_behavior": "Creates the link and gives an https://ownlink.f-robo.com/s/... address, for Dana, expiring in 7 days. Opening the address shows Budget.csv ready to download."
+            },
+            {
+              "description": "Makes a link for receiving files into a folder.",
+              "prompt": "Make a link so my accountant can send me files into the Inbox folder.",
+              "tools_triggered": "list_shared_folders, create_upload_link",
+              "expected_behavior": "Creates a link for receiving files into Inbox and gives its https://ownlink.f-robo.com/s/... address."
+            },
+            {
+              "description": "Lists links and pauses one.",
+              "prompt": "Show my active Ownlink links, then pause the one for Dana.",
+              "tools_triggered": "list_links, update_link",
+              "expected_behavior": "Lists the active links, then pauses Dana's link and confirms its state is paused."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A file outside the shared folders cannot be shared.",
+              "prompt": "Share /etc/passwd from my computer with a link."
+            },
+            {
+              "description": "General file-sharing advice needs no Ownlink tool.",
+              "prompt": "What is a good way to compress a large video before emailing it?"
+            },
+            {
+              "description": "Reading file contents is not something Ownlink does.",
+              "prompt": "Open Budget.csv on my computer and tell me what the total is."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Ownlink in ChatGPT does not sell anything or take payments."
+      },
+      "publication": {
+        "release_notes": "First release: share files from your computer with links, receive files, and manage links from ChatGPT."
+      }
+    }
+  }
+}

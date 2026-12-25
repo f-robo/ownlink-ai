@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.f-robo.ownlink/mcp",
+  "title": "Ownlink",
+  "description": "Share files from your own computer with links and manage those links. OAuth sign-in.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ownlink.f-robo.com/ai/",
+  "repository": { "url": "https://github.com/f-robo/ownlink-ai", "source": "github" },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://ownlink.f-robo.com/mcp" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "ownlink",
+  "owner": {
+    "name": "F-ROBO Co., Ltd.",
+    "email": "gigasu@gmail.com",
+    "url": "https://ownlink.f-robo.com"
+  },
+  "metadata": {
+    "description": "Ownlink for Claude: share files from your computer with links, and manage those links, by asking Claude."
+  },
+  "plugins": [
+    {
+      "name": "ownlink",
+      "source": "./plugins/ownlink",
+      "description": "Share files and folders from your Mac or PC with Ownlink links, check which links are open, and pause, change or delete them."
+    }
+  ]
+}

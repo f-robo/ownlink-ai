@@ -1,0 +1,19 @@
+{
+  "name": "ownlink",
+  "version": "1.0.0",
+  "description": "Share files and folders from your Mac or PC with Ownlink links, check which links are open, and pause, change or delete them. Connects to Ownlink's remote MCP server with OAuth sign-in.",
+  "author": {
+    "name": "F-ROBO Co., Ltd.",
+    "email": "gigasu@gmail.com",
+    "url": "https://f-robo.com"
+  },
+  "homepage": "https://ownlink.f-robo.com/ai/",
+  "repository": "https://github.com/f-robo/ownlink-ai",
+  "license": "MIT",
+  "keywords": [
+    "ownlink",
+    "file sharing",
+    "links",
+    "mcp"
+  ]
+}
