@@ -38,5 +38,5 @@ folder they shared in the Ownlink app on that computer.
 ## When something is refused
 
 - Computer off: the person turns it on and opens the Ownlink app, then tries again.
-- Lite needed: folders, file links and history from an AI app are part of the Lite plan; on
-  Free the person can still see and manage existing links.
+- Not included in the account's plan: say which feature it is and what still works (existing
+  links can always be seen and managed). Do not suggest buying anything.
